@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MP3 Cutter Online Free — WaveCut Audio</title><meta name="description" content="Free online MP3 cutter with waveform preview. Set start and end times, listen to the selection, and export the trimmed clip as MP3 or WAV. No upload.">
+<meta name="keywords" content="mp3 cutter, cut mp3 online, trim audio, mp3 trimmer, ringtone maker"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://huain12.github.io/mp3-tools/mp3-cutter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WaveCut Audio">
+<meta property="og:title" content="MP3 Cutter Online Free — WaveCut Audio"><meta property="og:description" content="Free online MP3 cutter with waveform preview. Set start and end times, listen to the selection, and export the trimmed clip as MP3 or WAV. No upload.">
+<meta property="og:url" content="https://huain12.github.io/mp3-tools/mp3-cutter/"><meta property="og:image" content="https://huain12.github.io/mp3-tools/og-image.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MP3 Cutter Online Free — WaveCut Audio">
+<meta name="twitter:description" content="Free online MP3 cutter with waveform preview. Set start and end times, listen to the selection, and export the trimmed clip as MP3 or WAV. No upload."><meta name="twitter:image" content="https://huain12.github.io/mp3-tools/og-image.svg">
+<meta name="theme-color" content="#14110b">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+</head><body data-tool="mp3-cutter" data-tool-title="MP3 Cutter"><header><div class="wrap nav">
+<a class="logo" href="../"><span class="logo-mark"><svg width="24" height="24" viewBox="0 0 64 64"><g fill="#241300"><rect x="8" y="26" width="6" height="12" rx="3"/><rect x="19" y="16" width="6" height="32" rx="3"/><rect x="30" y="8" width="6" height="48" rx="3"/><rect x="41" y="20" width="6" height="24" rx="3"/><rect x="52" y="27" width="6" height="10" rx="3"/></g></svg></span><span>WaveCut<small>Audio Tools</small></span></a>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<nav class="navlinks" id="navLinks"><a href="../mp4-to-mp3-converter/">MP4 to MP3 Converter</a><a href="../mp3-cutter/">MP3 Cutter</a><a href="../audio-merger/">Audio Merger</a><a href="../audio-compressor/">Audio Compressor</a><a href="../audio-format-converter/">Audio Format Converter</a><a href="../about/">About</a></nav>
+<button class="icon-btn" id="themeBtn">☀️ Light</button></div></header><main><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../mp3-cutter/">MP3 Cutter</a></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/mp3-tools/"}, {"@type": "ListItem", "position": 2, "name": "MP3 Cutter", "item": "https://huain12.github.io/mp3-tools/mp3-cutter/"}]}</script>
+<section class="hero" style="padding-top:26px"><span class="eyebrow">✂️ Free · In-browser · No upload</span>
+<h1>MP3 Cutter</h1><p class="lede">Cut the intro, keep the chorus, make a ringtone, or pull one quote from a long recording. Load any audio file, drag the start and end points on the waveform, preview exactly what you selected, and export just that piece.</p></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="panel" aria-label="MP3 Cutter tool"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose file"><div class="big">✂️</div><strong>Drop your file here</strong><p>or tap to browse — processed locally, never uploaded</p><p id="fileInfo"></p></div><input type="file" id="fileInput" accept="audio/*,video/*" hidden><canvas class="waveform" id="wave" aria-label="Audio waveform"></canvas>
+<div class="controls">
+<div><label for="startRange">Start: <span id="startLabel">0:00</span></label><input type="range" id="startRange" min="0" max="100" step="0.1" value="0"><input type="number" id="startNum" min="0" step="0.1" value="0" aria-label="Start seconds"></div>
+<div><label for="endRange">End: <span id="endLabel">0:00</span></label><input type="range" id="endRange" min="0" max="100" step="0.1" value="100"><input type="number" id="endNum" min="0" step="0.1" value="0" aria-label="End seconds"></div>
+<div><label for="fmt">Output format</label><select id="fmt"><option value="mp3">MP3 (smaller)</option><option value="wav">WAV (lossless)</option></select></div><div><label for="kbps">MP3 quality</label><select id="kbps"><option>96</option><option>128</option><option selected>192</option><option>256</option><option>320</option></select></div></div>
+<p class="muted" id="selInfo">Load a file to start cutting.</p>
+<button class="btn secondary" id="preview" disabled>▶ Preview selection</button>
+<button class="btn" id="go" disabled>Export cut</button><div class="status" id="status" role="status"></div>
+<div class="note"><strong>Private by design:</strong> your file is decoded and encoded in this browser tab only. Nothing is uploaded. MP3 encoding uses the lamejs library; if it cannot load you will receive a clearly labelled WAV instead.</div>
+</section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>How to use the MP3 Cutter</h2><div class="steps"><div class="step"><b class="n">1</b><p class="muted">Drop an MP3, WAV, M4A or OGG file (video files work too).</p></div><div class="step"><b class="n">2</b><p class="muted">Set start and end with the sliders or by typing seconds.</p></div><div class="step"><b class="n">3</b><p class="muted">Press Preview to hear only the selection, then export as MP3 or WAV.</p></div></div><h3>Cutting audio without a DAW</h3><p>Full audio editors are overkill when you just need 20 seconds from the middle of a file. WaveCut decodes your audio, draws its waveform so you can see loud and quiet parts, and slices the exact sample range you choose. The export is re-encoded cleanly, so there are no clicks from cutting mid-frame the way some frame-copy tools produce.</p><h3>Ringtones, clips and quotes</h3><p>A 15–30 second cut makes a perfect ringtone. Podcasters trim dead air from the start and end of recordings. Teachers pull a single example sentence from a lesson. Because processing is local, private voice recordings stay private.</p><h3>Precision notes</h3><p>Times are accurate to the sample after decoding, and you can type fractional seconds (for example 12.5) for fine control. Exporting as WAV keeps the cut lossless; MP3 at 192 kbps is smaller and indistinguishable for most uses.</p></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>Related audio tools</h2><div class="pills"><a class="pill" href="../mp4-to-mp3-converter/">🎬 MP4 to MP3 Converter</a><a class="pill" href="../audio-merger/">🧩 Audio Merger</a><a class="pill" href="../audio-compressor/">🗜️ Audio Compressor</a><a class="pill" href="../audio-format-converter/">🔁 Audio Format Converter</a></div>
+<h3>More free tools</h3><div class="pills"><a class="pill" href="https://huain12.github.io/youtube-tools/" rel="noopener">YouTube Tools ↗</a><a class="pill" href="https://huain12.github.io/youtube-downloader-tools/" rel="noopener">YouTube Downloader Tools ↗</a><a class="pill" href="https://huain12.github.io/mp4-tools/" rel="noopener">MP4 Tools ↗</a></div></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>MP3 Cutter — FAQ</h2><div class="faq"><details><summary>Can I cut WAV, M4A or OGG files, not just MP3?</summary><p>Yes. Any audio your browser can decode can be cut, and you choose the export format separately.</p></details><details><summary>Will cutting reduce quality?</summary><p>Exporting as WAV is lossless from the decoded audio. MP3 export re-encodes once at your chosen bitrate; at 192 kbps or higher the difference is inaudible for almost everyone.</p></details><details><summary>How do I make a ringtone?</summary><p>Cut a 15–30 second section, export as MP3, then set it as your ringtone in your phone&#x27;s sound settings. iPhone users may need to convert to M4R via GarageBand or iTunes.</p></details><details><summary>Can I fade in or out?</summary><p>Not in this tool — it is a clean hard cut. Choose start/end points in quiet moments for the smoothest result.</p></details><details><summary>Is my file uploaded?</summary><p>No, everything happens in your browser. Close the tab and the file is gone.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I cut WAV, M4A or OGG files, not just MP3?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any audio your browser can decode can be cut, and you choose the export format separately."}}, {"@type": "Question", "name": "Will cutting reduce quality?", "acceptedAnswer": {"@type": "Answer", "text": "Exporting as WAV is lossless from the decoded audio. MP3 export re-encodes once at your chosen bitrate; at 192 kbps or higher the difference is inaudible for almost everyone."}}, {"@type": "Question", "name": "How do I make a ringtone?", "acceptedAnswer": {"@type": "Answer", "text": "Cut a 15\u201330 second section, export as MP3, then set it as your ringtone in your phone's sound settings. iPhone users may need to convert to M4R via GarageBand or iTunes."}}, {"@type": "Question", "name": "Can I fade in or out?", "acceptedAnswer": {"@type": "Answer", "text": "Not in this tool \u2014 it is a clean hard cut. Choose start/end points in quiet moments for the smoothest result."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, everything happens in your browser. Close the tab and the file is gone."}}]}</script></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+</div></main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MP3 Cutter \u2014 WaveCut Audio", "url": "https://huain12.github.io/mp3-tools/mp3-cutter/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free online MP3 cutter with waveform preview. Set start and end times, listen to the selection, and export the trimmed clip as MP3 or WAV. No upload."}</script>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<script src="../assets/audio.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function status(msg,cls){var s=$('status');s.className='status show '+(cls||'');s.innerHTML=msg;}
+function wireDrop(input,drop,handler){
+  drop.addEventListener('click',function(){input.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){handler(e.dataTransfer.files);});
+  input.addEventListener('change',function(){handler(input.files);input.value='';});
+}
+function infoText(file,buf){return '<strong>'+file.name+'</strong> · '+WaveCut.fmtBytes(file.size)+' · '+WaveCut.fmtTime(buf.duration)+' · '+buf.numberOfChannels+' channel(s) · '+buf.sampleRate+' Hz';}
+async function doExport(buffer,name){
+  var fmt=$('fmt').value,kbps=parseInt($('kbps').value,10);
+  status('Encoding… large files can take a few seconds.');
+  await new Promise(function(r){setTimeout(r,30);});
+  var out=await WaveCut.exportBuffer(buffer,fmt,kbps);
+  WaveCut.download(out.blob,WaveCut.baseName(name)+'.'+out.ext);
+  status('✅ Done — <strong>'+WaveCut.fmtBytes(out.blob.size)+'</strong> downloaded. '+out.note,'ok');
+}
+
+var file=null,buffer=null,playing=null;
+function sync(from){
+  if(!buffer)return;
+  var s=parseFloat($('startNum').value)||0,e=parseFloat($('endNum').value)||0;
+  if(from==='range'){ s=parseFloat($('startRange').value); e=parseFloat($('endRange').value); $('startNum').value=s.toFixed(1); $('endNum').value=e.toFixed(1); }
+  else { $('startRange').value=s; $('endRange').value=e; }
+  $('startLabel').textContent=WaveCut.fmtTime(s); $('endLabel').textContent=WaveCut.fmtTime(e);
+  $('selInfo').textContent='Selected: '+WaveCut.fmtTime(Math.max(0,e-s))+' ('+s.toFixed(1)+'s → '+e.toFixed(1)+'s)';
+  WaveCut.drawWaveform($('wave'),buffer,s,e);
+}
+['startRange','endRange'].forEach(function(id){$(id).addEventListener('input',function(){sync('range');});});
+['startNum','endNum'].forEach(function(id){$(id).addEventListener('input',function(){sync('num');});});
+wireDrop($('fileInput'),$('drop'),async function(files){
+  if(!files.length)return; file=files[0]; status('Decoding…');
+  try{ buffer=await WaveCut.decodeFile(file); $('fileInfo').innerHTML=infoText(file,buffer);
+    ['startRange','endRange'].forEach(function(id){$(id).max=buffer.duration;});
+    $('startRange').value=0;$('endRange').value=buffer.duration;$('startNum').value=0;$('endNum').value=buffer.duration.toFixed(1);
+    sync('num'); $('preview').disabled=false;$('go').disabled=false;
+    status('Loaded. Drag the sliders or type exact seconds.','ok');
+  }catch(e){status('❌ '+e.message,'err');}
+});
+$('preview').addEventListener('click',function(){
+  if(!buffer)return; if(playing){try{playing.stop();}catch(e){} playing=null;$('preview').textContent='▶ Preview selection';return;}
+  var s=parseFloat($('startNum').value)||0,e=parseFloat($('endNum').value)||0;
+  if(e<=s){status('❌ End must be after start.','err');return;}
+  playing=WaveCut.playBuffer(buffer,s,e-s); $('preview').textContent='⏹ Stop';
+  playing.onended=function(){playing=null;$('preview').textContent='▶ Preview selection';};
+});
+$('go').addEventListener('click',async function(){
+  if(!buffer)return; $('go').disabled=true;
+  try{ var cut=WaveCut.sliceBuffer(buffer,parseFloat($('startNum').value)||0,parseFloat($('endNum').value)||0);
+    await doExport(cut,WaveCut.baseName(file.name)+'-cut');
+  }catch(e){status('❌ '+e.message,'err');} $('go').disabled=false;
+});
+</script><footer><div class="wrap"><div class="foot-grid">
+<div><a class="logo" href="../"><span class="logo-mark">🎵</span><span>WaveCut<small>Audio Tools</small></span></a>
+<p class="muted">Free MP3 and audio tools that run entirely in your browser. Your files are never uploaded.</p></div>
+<div><h4>Tools</h4><a href="../mp4-to-mp3-converter/">MP4 to MP3 Converter</a><a href="../mp3-cutter/">MP3 Cutter</a><a href="../audio-merger/">Audio Merger</a><a href="../audio-compressor/">Audio Compressor</a><a href="../audio-format-converter/">Audio Format Converter</a></div>
+<div><h4>More free tools</h4><a href="https://huain12.github.io/youtube-tools/" rel="noopener">YouTube Tools</a><a href="https://huain12.github.io/youtube-downloader-tools/" rel="noopener">YouTube Downloader Tools</a><a href="https://huain12.github.io/mp4-tools/" rel="noopener">MP4 Tools</a></div>
+<div><h4>Site</h4><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a></div>
+</div><div class="copy">© 2026 WaveCut Audio. Audio processing happens locally in your browser; only use files you have the right to convert or edit.</div></div></footer>
+<script src="../assets/app.js"></script><script src="../assets/ads.js"></script></body></html>

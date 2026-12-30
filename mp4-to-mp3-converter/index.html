@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MP4 to MP3 Converter Online Free — WaveCut Audio</title><meta name="description" content="Free MP4 to MP3 converter that runs in your browser. Drop an MP4 video, extract its audio and download MP3 (or lossless WAV). No upload, no signup.">
+<meta name="keywords" content="mp4 to mp3 converter, convert mp4 to mp3 online, extract audio from mp4, video to mp3"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://huain12.github.io/mp3-tools/mp4-to-mp3-converter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WaveCut Audio">
+<meta property="og:title" content="MP4 to MP3 Converter Online Free — WaveCut Audio"><meta property="og:description" content="Free MP4 to MP3 converter that runs in your browser. Drop an MP4 video, extract its audio and download MP3 (or lossless WAV). No upload, no signup.">
+<meta property="og:url" content="https://huain12.github.io/mp3-tools/mp4-to-mp3-converter/"><meta property="og:image" content="https://huain12.github.io/mp3-tools/og-image.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MP4 to MP3 Converter Online Free — WaveCut Audio">
+<meta name="twitter:description" content="Free MP4 to MP3 converter that runs in your browser. Drop an MP4 video, extract its audio and download MP3 (or lossless WAV). No upload, no signup."><meta name="twitter:image" content="https://huain12.github.io/mp3-tools/og-image.svg">
+<meta name="theme-color" content="#14110b">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+</head><body data-tool="mp4-to-mp3-converter" data-tool-title="MP4 to MP3 Converter"><header><div class="wrap nav">
+<a class="logo" href="../"><span class="logo-mark"><svg width="24" height="24" viewBox="0 0 64 64"><g fill="#241300"><rect x="8" y="26" width="6" height="12" rx="3"/><rect x="19" y="16" width="6" height="32" rx="3"/><rect x="30" y="8" width="6" height="48" rx="3"/><rect x="41" y="20" width="6" height="24" rx="3"/><rect x="52" y="27" width="6" height="10" rx="3"/></g></svg></span><span>WaveCut<small>Audio Tools</small></span></a>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<nav class="navlinks" id="navLinks"><a href="../mp4-to-mp3-converter/">MP4 to MP3 Converter</a><a href="../mp3-cutter/">MP3 Cutter</a><a href="../audio-merger/">Audio Merger</a><a href="../audio-compressor/">Audio Compressor</a><a href="../audio-format-converter/">Audio Format Converter</a><a href="../about/">About</a></nav>
+<button class="icon-btn" id="themeBtn">☀️ Light</button></div></header><main><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../mp4-to-mp3-converter/">MP4 to MP3 Converter</a></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/mp3-tools/"}, {"@type": "ListItem", "position": 2, "name": "MP4 to MP3 Converter", "item": "https://huain12.github.io/mp3-tools/mp4-to-mp3-converter/"}]}</script>
+<section class="hero" style="padding-top:26px"><span class="eyebrow">🎬 Free · In-browser · No upload</span>
+<h1>MP4 to MP3 Converter</h1><p class="lede">Turn a video into a listenable audio file in seconds. WaveCut decodes the MP4&#x27;s audio track locally with the Web Audio API and encodes it to MP3 with the lamejs encoder — your video never leaves your device. Podcasts from recordings, music from a clip, voice notes from a screen recording: if the browser can play it, we can usually extract it.</p></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="panel" aria-label="MP4 to MP3 Converter tool"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose file"><div class="big">🎬</div><strong>Drop your file here</strong><p>or tap to browse — processed locally, never uploaded</p><p id="fileInfo"></p></div><input type="file" id="fileInput" accept="video/*,audio/*" hidden><div class="controls"><div><label for="fmt">Output format</label><select id="fmt"><option value="mp3">MP3 (smaller)</option><option value="wav">WAV (lossless)</option></select></div><div><label for="kbps">MP3 quality</label><select id="kbps"><option>96</option><option>128</option><option selected>192</option><option>256</option><option>320</option></select></div></div><button class="btn" id="go" disabled>Convert to MP3</button><div class="status" id="status" role="status"></div>
+<div class="note"><strong>Private by design:</strong> your file is decoded and encoded in this browser tab only. Nothing is uploaded. MP3 encoding uses the lamejs library; if it cannot load you will receive a clearly labelled WAV instead.</div>
+</section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>How to use the MP4 to MP3 Converter</h2><div class="steps"><div class="step"><b class="n">1</b><p class="muted">Drop your MP4 (or MOV/WebM) file onto the box, or tap to browse.</p></div><div class="step"><b class="n">2</b><p class="muted">Check the detected duration, channels and sample rate.</p></div><div class="step"><b class="n">3</b><p class="muted">Pick a quality — 192 kbps suits most music and speech — then convert and download.</p></div></div><h3>Why extract audio from MP4?</h3><p>Video files are heavy. A one-hour lecture in MP4 can be hundreds of megabytes, while the same audio as a 128 kbps MP3 is under 60 MB and plays in every music app, car stereo and cheap phone. Extracting audio is also how people build listening libraries from recorded talks, rehearsals, interviews and their own videos.</p><h3>How the conversion actually works</h3><p>Your browser&#x27;s built-in media engine decodes the audio track into raw samples (the same engine that plays the video). WaveCut then re-encodes those samples to MP3 using lamejs, a JavaScript port of the LAME encoder, or writes a lossless WAV if you prefer. Because everything happens in the tab, there is no queue, no server limit and no file-size cap beyond your device&#x27;s memory.</p><h3>Honest limits</h3><p>Decoding depends on your browser&#x27;s codecs. Standard MP4s with AAC audio work in Chrome, Edge, Firefox and Safari. Files with unusual audio (some MKV/AC3/DTS tracks), DRM protection, or corruption may fail to decode — the tool will tell you plainly instead of producing a silent file. If the MP3 encoder library is blocked by an ad-blocker or you are offline, you will get a clearly-labelled WAV download rather than a fake MP3.</p></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>Related audio tools</h2><div class="pills"><a class="pill" href="../mp3-cutter/">✂️ MP3 Cutter</a><a class="pill" href="../audio-merger/">🧩 Audio Merger</a><a class="pill" href="../audio-compressor/">🗜️ Audio Compressor</a><a class="pill" href="../audio-format-converter/">🔁 Audio Format Converter</a></div>
+<h3>More free tools</h3><div class="pills"><a class="pill" href="https://huain12.github.io/youtube-tools/" rel="noopener">YouTube Tools ↗</a><a class="pill" href="https://huain12.github.io/youtube-downloader-tools/" rel="noopener">YouTube Downloader Tools ↗</a><a class="pill" href="https://huain12.github.io/mp4-tools/" rel="noopener">MP4 Tools ↗</a></div></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>MP4 to MP3 Converter — FAQ</h2><div class="faq"><details><summary>Is my video uploaded anywhere?</summary><p>No. Decoding and encoding happen entirely in your browser tab. You can even disconnect from the internet after the page loads (the MP3 encoder loads with the page) and it will still work.</p></details><details><summary>What quality should I choose?</summary><p>128 kbps is fine for speech and podcasts. 192 kbps is a good all-round music setting. 320 kbps is the MP3 maximum and only worth it if the source audio is high quality — encoding cannot add detail that was not in the video.</p></details><details><summary>Can I convert MOV, WebM or MKV too?</summary><p>Often yes — if your browser can decode the audio inside, WaveCut can extract it. MP4/AAC is the most reliable. MKV support varies a lot by browser and audio codec.</p></details><details><summary>Why did I get a WAV file instead of MP3?</summary><p>The MP3 encoder (lamejs, loaded from a CDN) could not load, usually due to an ad-blocker or lost connection. Rather than fail, WaveCut gives you a lossless WAV and labels it honestly. Disable the blocker for this site and retry for MP3.</p></details><details><summary>Is there a file size limit?</summary><p>No artificial limit. Very large videos (multiple GB) may exceed your device&#x27;s memory while decoding, especially on phones. For huge files, a desktop browser works best.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my video uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Decoding and encoding happen entirely in your browser tab. You can even disconnect from the internet after the page loads (the MP3 encoder loads with the page) and it will still work."}}, {"@type": "Question", "name": "What quality should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "128 kbps is fine for speech and podcasts. 192 kbps is a good all-round music setting. 320 kbps is the MP3 maximum and only worth it if the source audio is high quality \u2014 encoding cannot add detail that was not in the video."}}, {"@type": "Question", "name": "Can I convert MOV, WebM or MKV too?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes \u2014 if your browser can decode the audio inside, WaveCut can extract it. MP4/AAC is the most reliable. MKV support varies a lot by browser and audio codec."}}, {"@type": "Question", "name": "Why did I get a WAV file instead of MP3?", "acceptedAnswer": {"@type": "Answer", "text": "The MP3 encoder (lamejs, loaded from a CDN) could not load, usually due to an ad-blocker or lost connection. Rather than fail, WaveCut gives you a lossless WAV and labels it honestly. Disable the blocker for this site and retry for MP3."}}, {"@type": "Question", "name": "Is there a file size limit?", "acceptedAnswer": {"@type": "Answer", "text": "No artificial limit. Very large videos (multiple GB) may exceed your device's memory while decoding, especially on phones. For huge files, a desktop browser works best."}}]}</script></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+</div></main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MP4 to MP3 Converter \u2014 WaveCut Audio", "url": "https://huain12.github.io/mp3-tools/mp4-to-mp3-converter/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free MP4 to MP3 converter that runs in your browser. Drop an MP4 video, extract its audio and download MP3 (or lossless WAV). No upload, no signup."}</script>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<script src="../assets/audio.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function status(msg,cls){var s=$('status');s.className='status show '+(cls||'');s.innerHTML=msg;}
+function wireDrop(input,drop,handler){
+  drop.addEventListener('click',function(){input.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){handler(e.dataTransfer.files);});
+  input.addEventListener('change',function(){handler(input.files);input.value='';});
+}
+function infoText(file,buf){return '<strong>'+file.name+'</strong> · '+WaveCut.fmtBytes(file.size)+' · '+WaveCut.fmtTime(buf.duration)+' · '+buf.numberOfChannels+' channel(s) · '+buf.sampleRate+' Hz';}
+async function doExport(buffer,name){
+  var fmt=$('fmt').value,kbps=parseInt($('kbps').value,10);
+  status('Encoding… large files can take a few seconds.');
+  await new Promise(function(r){setTimeout(r,30);});
+  var out=await WaveCut.exportBuffer(buffer,fmt,kbps);
+  WaveCut.download(out.blob,WaveCut.baseName(name)+'.'+out.ext);
+  status('✅ Done — <strong>'+WaveCut.fmtBytes(out.blob.size)+'</strong> downloaded. '+out.note,'ok');
+}
+
+var file=null,buffer=null;
+wireDrop($('fileInput'),$('drop'),async function(files){
+  if(!files.length)return; file=files[0]; $('go').disabled=true; status('Decoding audio track…');
+  try{ buffer=await WaveCut.decodeFile(file); $('fileInfo').innerHTML=infoText(file,buffer);
+    status('Audio track ready: '+WaveCut.fmtTime(buffer.duration)+'. Choose quality and convert.','ok'); $('go').disabled=false;
+  }catch(e){ status('❌ '+e.message,'err'); }
+});
+$('go').addEventListener('click',async function(){ if(!buffer)return; $('go').disabled=true;
+  try{ await doExport(buffer,file.name); }catch(e){status('❌ '+e.message,'err');} $('go').disabled=false; });
+</script><footer><div class="wrap"><div class="foot-grid">
+<div><a class="logo" href="../"><span class="logo-mark">🎵</span><span>WaveCut<small>Audio Tools</small></span></a>
+<p class="muted">Free MP3 and audio tools that run entirely in your browser. Your files are never uploaded.</p></div>
+<div><h4>Tools</h4><a href="../mp4-to-mp3-converter/">MP4 to MP3 Converter</a><a href="../mp3-cutter/">MP3 Cutter</a><a href="../audio-merger/">Audio Merger</a><a href="../audio-compressor/">Audio Compressor</a><a href="../audio-format-converter/">Audio Format Converter</a></div>
+<div><h4>More free tools</h4><a href="https://huain12.github.io/youtube-tools/" rel="noopener">YouTube Tools</a><a href="https://huain12.github.io/youtube-downloader-tools/" rel="noopener">YouTube Downloader Tools</a><a href="https://huain12.github.io/mp4-tools/" rel="noopener">MP4 Tools</a></div>
+<div><h4>Site</h4><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a></div>
+</div><div class="copy">© 2026 WaveCut Audio. Audio processing happens locally in your browser; only use files you have the right to convert or edit.</div></div></footer>
+<script src="../assets/app.js"></script><script src="../assets/ads.js"></script></body></html>

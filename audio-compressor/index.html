@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio Compressor Online Free — WaveCut Audio</title><meta name="description" content="Compress MP3 and audio files online: choose bitrate, channels and sample rate, see estimated size, and download a smaller file. Browser-based, no upload.">
+<meta name="keywords" content="audio compressor, compress mp3, reduce mp3 size, mp3 size reducer, shrink audio file"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://huain12.github.io/mp3-tools/audio-compressor/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WaveCut Audio">
+<meta property="og:title" content="Audio Compressor Online Free — WaveCut Audio"><meta property="og:description" content="Compress MP3 and audio files online: choose bitrate, channels and sample rate, see estimated size, and download a smaller file. Browser-based, no upload.">
+<meta property="og:url" content="https://huain12.github.io/mp3-tools/audio-compressor/"><meta property="og:image" content="https://huain12.github.io/mp3-tools/og-image.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Audio Compressor Online Free — WaveCut Audio">
+<meta name="twitter:description" content="Compress MP3 and audio files online: choose bitrate, channels and sample rate, see estimated size, and download a smaller file. Browser-based, no upload."><meta name="twitter:image" content="https://huain12.github.io/mp3-tools/og-image.svg">
+<meta name="theme-color" content="#14110b">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+</head><body data-tool="audio-compressor" data-tool-title="Audio Compressor"><header><div class="wrap nav">
+<a class="logo" href="../"><span class="logo-mark"><svg width="24" height="24" viewBox="0 0 64 64"><g fill="#241300"><rect x="8" y="26" width="6" height="12" rx="3"/><rect x="19" y="16" width="6" height="32" rx="3"/><rect x="30" y="8" width="6" height="48" rx="3"/><rect x="41" y="20" width="6" height="24" rx="3"/><rect x="52" y="27" width="6" height="10" rx="3"/></g></svg></span><span>WaveCut<small>Audio Tools</small></span></a>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<nav class="navlinks" id="navLinks"><a href="../mp4-to-mp3-converter/">MP4 to MP3 Converter</a><a href="../mp3-cutter/">MP3 Cutter</a><a href="../audio-merger/">Audio Merger</a><a href="../audio-compressor/">Audio Compressor</a><a href="../audio-format-converter/">Audio Format Converter</a><a href="../about/">About</a></nav>
+<button class="icon-btn" id="themeBtn">☀️ Light</button></div></header><main><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../audio-compressor/">Audio Compressor</a></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/mp3-tools/"}, {"@type": "ListItem", "position": 2, "name": "Audio Compressor", "item": "https://huain12.github.io/mp3-tools/audio-compressor/"}]}</script>
+<section class="hero" style="padding-top:26px"><span class="eyebrow">🗜️ Free · In-browser · No upload</span>
+<h1>Audio Compressor</h1><p class="lede">Too big to email, upload or fit on the phone? Re-encode audio at a lower bitrate and watch the size drop. WaveCut shows your original size, an honest estimate, and the real size after compression — no surprises.</p></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="panel" aria-label="Audio Compressor tool"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose file"><div class="big">🗜️</div><strong>Drop your file here</strong><p>or tap to browse — processed locally, never uploaded</p><p id="fileInfo"></p></div><input type="file" id="fileInput" accept="audio/*,video/*" hidden><div class="controls">
+<div><label for="kbps">Target bitrate (kbps)</label><select id="kbps"><option>32</option><option>48</option><option>64</option><option>96</option><option selected>128</option><option>160</option><option>192</option></select></div>
+<div><label for="channels">Channels</label><select id="channels"><option value="0">Keep original</option><option value="1">Mono (smaller, best for voice)</option><option value="2">Stereo</option></select></div>
+<div><label for="rate">Sample rate</label><select id="rate"><option value="0">Keep original</option><option value="44100">44.1 kHz</option><option value="32000">32 kHz</option><option value="22050">22.05 kHz (voice)</option><option value="16000">16 kHz (voice, smallest)</option></select></div>
+</div><p class="muted" id="estimate">Load a file to see the estimated size.</p>
+<button class="btn" id="go" disabled>Compress audio</button><div class="status" id="status" role="status"></div>
+<div class="note"><strong>Private by design:</strong> your file is decoded and encoded in this browser tab only. Nothing is uploaded. MP3 encoding uses the lamejs library; if it cannot load you will receive a clearly labelled WAV instead.</div>
+</section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>How to use the Audio Compressor</h2><div class="steps"><div class="step"><b class="n">1</b><p class="muted">Drop your audio file and note its current size.</p></div><div class="step"><b class="n">2</b><p class="muted">Choose a target bitrate (64 kbps speech, 128 kbps music) and options.</p></div><div class="step"><b class="n">3</b><p class="muted">Compress, compare before/after sizes, and download.</p></div></div><h3>Bitrate is the main lever</h3><p>File size for MP3 is basically bitrate × duration. Dropping from 320 to 128 kbps cuts size by 60% with quality most listeners accept for everyday music. Speech stays clear far lower: 48–64 kbps mono is standard for podcasts and voice.</p><h3>Mono and sample rate</h3><p>Stereo doubles the data. For voice recordings, mono at a lower sample rate (22.05 kHz) can shrink a file to a tenth of its size while remaining perfectly intelligible. WaveCut lets you combine all three levers and estimates the result before encoding.</p><h3>Compression is lossy — keep your original</h3><p>Lower bitrate permanently discards detail. WaveCut never touches your original file, but keep it somewhere safe; you cannot un-compress back to the original quality later.</p></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>Related audio tools</h2><div class="pills"><a class="pill" href="../mp4-to-mp3-converter/">🎬 MP4 to MP3 Converter</a><a class="pill" href="../mp3-cutter/">✂️ MP3 Cutter</a><a class="pill" href="../audio-merger/">🧩 Audio Merger</a><a class="pill" href="../audio-format-converter/">🔁 Audio Format Converter</a></div>
+<h3>More free tools</h3><div class="pills"><a class="pill" href="https://huain12.github.io/youtube-tools/" rel="noopener">YouTube Tools ↗</a><a class="pill" href="https://huain12.github.io/youtube-downloader-tools/" rel="noopener">YouTube Downloader Tools ↗</a><a class="pill" href="https://huain12.github.io/mp4-tools/" rel="noopener">MP4 Tools ↗</a></div></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>Audio Compressor — FAQ</h2><div class="faq"><details><summary>How small can I make an MP3?</summary><p>At 32 kbps mono, one hour is about 14 MB. Speech remains understandable; music will sound thin. 64–96 kbps is a safer floor for music.</p></details><details><summary>What is the difference between this and zipping?</summary><p>ZIP barely shrinks MP3s because they are already compressed. Re-encoding at a lower bitrate is what actually reduces audio size.</p></details><details><summary>Will a WAV file compress well here?</summary><p>Yes — WAV is uncompressed, so converting it to a 128 kbps MP3 typically shrinks it by 80–90%.</p></details><details><summary>Why is the estimate slightly different from the final size?</summary><p>MP3 frames and encoder padding add a small overhead. WaveCut shows the true final size after encoding.</p></details><details><summary>Is compression done on a server?</summary><p>No, encoding runs in your browser with lamejs. If the encoder cannot load, you get a lower-sample-rate WAV and a clear note instead.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How small can I make an MP3?", "acceptedAnswer": {"@type": "Answer", "text": "At 32 kbps mono, one hour is about 14 MB. Speech remains understandable; music will sound thin. 64\u201396 kbps is a safer floor for music."}}, {"@type": "Question", "name": "What is the difference between this and zipping?", "acceptedAnswer": {"@type": "Answer", "text": "ZIP barely shrinks MP3s because they are already compressed. Re-encoding at a lower bitrate is what actually reduces audio size."}}, {"@type": "Question", "name": "Will a WAV file compress well here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 WAV is uncompressed, so converting it to a 128 kbps MP3 typically shrinks it by 80\u201390%."}}, {"@type": "Question", "name": "Why is the estimate slightly different from the final size?", "acceptedAnswer": {"@type": "Answer", "text": "MP3 frames and encoder padding add a small overhead. WaveCut shows the true final size after encoding."}}, {"@type": "Question", "name": "Is compression done on a server?", "acceptedAnswer": {"@type": "Answer", "text": "No, encoding runs in your browser with lamejs. If the encoder cannot load, you get a lower-sample-rate WAV and a clear note instead."}}]}</script></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+</div></main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Audio Compressor \u2014 WaveCut Audio", "url": "https://huain12.github.io/mp3-tools/audio-compressor/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Compress MP3 and audio files online: choose bitrate, channels and sample rate, see estimated size, and download a smaller file. Browser-based, no upload."}</script>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<script src="../assets/audio.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function status(msg,cls){var s=$('status');s.className='status show '+(cls||'');s.innerHTML=msg;}
+function wireDrop(input,drop,handler){
+  drop.addEventListener('click',function(){input.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){handler(e.dataTransfer.files);});
+  input.addEventListener('change',function(){handler(input.files);input.value='';});
+}
+function infoText(file,buf){return '<strong>'+file.name+'</strong> · '+WaveCut.fmtBytes(file.size)+' · '+WaveCut.fmtTime(buf.duration)+' · '+buf.numberOfChannels+' channel(s) · '+buf.sampleRate+' Hz';}
+async function doExport(buffer,name){
+  var fmt=$('fmt').value,kbps=parseInt($('kbps').value,10);
+  status('Encoding… large files can take a few seconds.');
+  await new Promise(function(r){setTimeout(r,30);});
+  var out=await WaveCut.exportBuffer(buffer,fmt,kbps);
+  WaveCut.download(out.blob,WaveCut.baseName(name)+'.'+out.ext);
+  status('✅ Done — <strong>'+WaveCut.fmtBytes(out.blob.size)+'</strong> downloaded. '+out.note,'ok');
+}
+
+var file=null,buffer=null;
+function estimate(){
+  if(!buffer)return;
+  var kbps=parseInt($('kbps').value,10);
+  var est=kbps*1000/8*buffer.duration;
+  $('estimate').innerHTML='Original: <strong>'+WaveCut.fmtBytes(file.size)+'</strong> → estimated MP3: <strong>≈ '+WaveCut.fmtBytes(est)+'</strong> ('+Math.max(0,Math.round((1-est/file.size)*100))+'% smaller). Exact size shown after encoding.';
+}
+['kbps','channels','rate'].forEach(function(id){$(id).addEventListener('change',estimate);});
+wireDrop($('fileInput'),$('drop'),async function(files){
+  if(!files.length)return; file=files[0]; status('Decoding…');
+  try{ buffer=await WaveCut.decodeFile(file); $('fileInfo').innerHTML=infoText(file,buffer);
+    estimate(); $('go').disabled=false; status('Loaded. Pick a bitrate — 64 kbps for speech, 128 kbps for music.','ok');
+  }catch(e){status('❌ '+e.message,'err');}
+});
+$('go').addEventListener('click',async function(){
+  if(!buffer)return; $('go').disabled=true; status('Compressing…');
+  await new Promise(function(r){setTimeout(r,30);});
+  try{
+    var rate=parseInt($('rate').value,10)||buffer.sampleRate;
+    var chans=parseInt($('channels').value,10)||Math.min(2,buffer.numberOfChannels);
+    var work=await WaveCut.resampleBuffer(buffer,rate,chans);
+    var kbps=parseInt($('kbps').value,10), blob, note;
+    try{ blob=WaveCut.bufferToMp3Blob(work,kbps); note='MP3 at '+kbps+' kbps.'; }
+    catch(e){ blob=WaveCut.bufferToWavBlob(work); note='MP3 encoder unavailable, so this is a resampled WAV instead — clearly labelled, not a fake MP3.'; }
+    var ext=blob.type==='audio/mpeg'?'mp3':'wav';
+    WaveCut.download(blob,WaveCut.baseName(file.name)+'-compressed.'+ext);
+    status('✅ '+WaveCut.fmtBytes(file.size)+' → <strong>'+WaveCut.fmtBytes(blob.size)+'</strong> ('+Math.round((1-blob.size/file.size)*100)+'% smaller). '+note,'ok');
+  }catch(e){status('❌ '+e.message,'err');} $('go').disabled=false;
+});
+</script><footer><div class="wrap"><div class="foot-grid">
+<div><a class="logo" href="../"><span class="logo-mark">🎵</span><span>WaveCut<small>Audio Tools</small></span></a>
+<p class="muted">Free MP3 and audio tools that run entirely in your browser. Your files are never uploaded.</p></div>
+<div><h4>Tools</h4><a href="../mp4-to-mp3-converter/">MP4 to MP3 Converter</a><a href="../mp3-cutter/">MP3 Cutter</a><a href="../audio-merger/">Audio Merger</a><a href="../audio-compressor/">Audio Compressor</a><a href="../audio-format-converter/">Audio Format Converter</a></div>
+<div><h4>More free tools</h4><a href="https://huain12.github.io/youtube-tools/" rel="noopener">YouTube Tools</a><a href="https://huain12.github.io/youtube-downloader-tools/" rel="noopener">YouTube Downloader Tools</a><a href="https://huain12.github.io/mp4-tools/" rel="noopener">MP4 Tools</a></div>
+<div><h4>Site</h4><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a></div>
+</div><div class="copy">© 2026 WaveCut Audio. Audio processing happens locally in your browser; only use files you have the right to convert or edit.</div></div></footer>
+<script src="../assets/app.js"></script><script src="../assets/ads.js"></script></body></html>

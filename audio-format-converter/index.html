@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio Format Converter Online Free — WaveCut Audio</title><meta name="description" content="Convert audio between MP3, WAV, OGG and WebM in your browser. Free, no upload, with clear notes on browser codec support and real-time OGG recording.">
+<meta name="keywords" content="audio format converter, convert mp3 to wav, wav to mp3, mp3 to ogg, audio converter online"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://huain12.github.io/mp3-tools/audio-format-converter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WaveCut Audio">
+<meta property="og:title" content="Audio Format Converter Online Free — WaveCut Audio"><meta property="og:description" content="Convert audio between MP3, WAV, OGG and WebM in your browser. Free, no upload, with clear notes on browser codec support and real-time OGG recording.">
+<meta property="og:url" content="https://huain12.github.io/mp3-tools/audio-format-converter/"><meta property="og:image" content="https://huain12.github.io/mp3-tools/og-image.svg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Audio Format Converter Online Free — WaveCut Audio">
+<meta name="twitter:description" content="Convert audio between MP3, WAV, OGG and WebM in your browser. Free, no upload, with clear notes on browser codec support and real-time OGG recording."><meta name="twitter:image" content="https://huain12.github.io/mp3-tools/og-image.svg">
+<meta name="theme-color" content="#14110b">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQZFM4MF0B"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQZFM4MF0B');</script>
+</head><body data-tool="audio-format-converter" data-tool-title="Audio Format Converter"><header><div class="wrap nav">
+<a class="logo" href="../"><span class="logo-mark"><svg width="24" height="24" viewBox="0 0 64 64"><g fill="#241300"><rect x="8" y="26" width="6" height="12" rx="3"/><rect x="19" y="16" width="6" height="32" rx="3"/><rect x="30" y="8" width="6" height="48" rx="3"/><rect x="41" y="20" width="6" height="24" rx="3"/><rect x="52" y="27" width="6" height="10" rx="3"/></g></svg></span><span>WaveCut<small>Audio Tools</small></span></a>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<nav class="navlinks" id="navLinks"><a href="../mp4-to-mp3-converter/">MP4 to MP3 Converter</a><a href="../mp3-cutter/">MP3 Cutter</a><a href="../audio-merger/">Audio Merger</a><a href="../audio-compressor/">Audio Compressor</a><a href="../audio-format-converter/">Audio Format Converter</a><a href="../about/">About</a></nav>
+<button class="icon-btn" id="themeBtn">☀️ Light</button></div></header><main><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../audio-format-converter/">Audio Format Converter</a></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://huain12.github.io/mp3-tools/"}, {"@type": "ListItem", "position": 2, "name": "Audio Format Converter", "item": "https://huain12.github.io/mp3-tools/audio-format-converter/"}]}</script>
+<section class="hero" style="padding-top:26px"><span class="eyebrow">🔁 Free · In-browser · No upload</span>
+<h1>Audio Format Converter</h1><p class="lede">Need WAV for editing, MP3 for sharing, or OGG/WebM for the web? Drop any audio file, pick the target format, and convert locally. WaveCut tells you exactly which formats your browser can produce before you start.</p></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="panel" aria-label="Audio Format Converter tool"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose file"><div class="big">🔁</div><strong>Drop your file here</strong><p>or tap to browse — processed locally, never uploaded</p><p id="fileInfo"></p></div><input type="file" id="fileInput" accept="audio/*,video/*" hidden><div class="controls">
+<div><label for="fmt">Convert to</label><select id="fmt"><option value="mp3">MP3</option><option value="wav">WAV (lossless)</option><option value="ogg">OGG (Opus, real-time)</option><option value="webm">WebM audio (Opus, real-time)</option></select></div>
+<div><label for="kbps">MP3 quality (kbps)</label><select id="kbps"><option>128</option><option selected>192</option><option>256</option><option>320</option></select></div>
+</div><p class="muted" id="supportInfo"></p>
+<progress id="prog" value="0" max="1" style="display:none"></progress>
+<button class="btn" id="go" disabled>Convert</button><div class="status" id="status" role="status"></div>
+<div class="note"><strong>Private by design:</strong> your file is decoded and encoded in this browser tab only. Nothing is uploaded. MP3 encoding uses the lamejs library; if it cannot load you will receive a clearly labelled WAV instead.</div>
+</section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>How to use the Audio Format Converter</h2><div class="steps"><div class="step"><b class="n">1</b><p class="muted">Drop your audio file (MP3, WAV, M4A, OGG, or video).</p></div><div class="step"><b class="n">2</b><p class="muted">Choose MP3, WAV, OGG or WebM — unsupported options are marked.</p></div><div class="step"><b class="n">3</b><p class="muted">Convert and download. OGG/WebM record in real time, so keep the tab open.</p></div></div><h3>Which format when?</h3><p>WAV is uncompressed and ideal for editing or archiving, but large. MP3 plays everywhere and is the safe sharing format. OGG (Opus/Vorbis) and WebM give better quality per kilobyte and suit websites and apps, but older players may not support them.</p><h3>How each conversion works here</h3><p>MP3 uses the lamejs encoder and WAV is written directly — both are fast. OGG/WebM use your browser&#x27;s MediaRecorder, which captures audio as it plays: conversion takes as long as the file itself. That is a real browser limitation, and WaveCut shows progress instead of pretending otherwise.</p><h3>Browser support, honestly</h3><p>Chrome and Edge support OGG/WebM recording; Safari&#x27;s support is limited and may only offer WAV/MP3 here. The tool checks your browser first and disables what it cannot truly produce — no renamed files, no fake extensions.</p></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>Related audio tools</h2><div class="pills"><a class="pill" href="../mp4-to-mp3-converter/">🎬 MP4 to MP3 Converter</a><a class="pill" href="../mp3-cutter/">✂️ MP3 Cutter</a><a class="pill" href="../audio-merger/">🧩 Audio Merger</a><a class="pill" href="../audio-compressor/">🗜️ Audio Compressor</a></div>
+<h3>More free tools</h3><div class="pills"><a class="pill" href="https://huain12.github.io/youtube-tools/" rel="noopener">YouTube Tools ↗</a><a class="pill" href="https://huain12.github.io/youtube-downloader-tools/" rel="noopener">YouTube Downloader Tools ↗</a><a class="pill" href="https://huain12.github.io/mp4-tools/" rel="noopener">MP4 Tools ↗</a></div></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<section class="section"><h2>Audio Format Converter — FAQ</h2><div class="faq"><details><summary>Can I convert WAV to MP3?</summary><p>Yes, quickly, at your chosen bitrate (192 kbps by default).</p></details><details><summary>Why does OGG conversion take so long?</summary><p>Browsers expose OGG/WebM encoding through MediaRecorder, which works in real time. A 3-minute file takes about 3 minutes. MP3 and WAV conversions are near-instant.</p></details><details><summary>Does converting MP3 to WAV improve quality?</summary><p>No. WAV will faithfully hold what the MP3 decoded to, but detail discarded by the original MP3 encoding cannot come back. The WAV is useful for editing compatibility, not quality recovery.</p></details><details><summary>Can I convert M4A or AAC?</summary><p>If your browser can decode it (most can), yes — drop it in and choose an output format.</p></details><details><summary>Are my files uploaded?</summary><p>No. All decoding and encoding happens in your browser tab.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I convert WAV to MP3?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, quickly, at your chosen bitrate (192 kbps by default)."}}, {"@type": "Question", "name": "Why does OGG conversion take so long?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers expose OGG/WebM encoding through MediaRecorder, which works in real time. A 3-minute file takes about 3 minutes. MP3 and WAV conversions are near-instant."}}, {"@type": "Question", "name": "Does converting MP3 to WAV improve quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. WAV will faithfully hold what the MP3 decoded to, but detail discarded by the original MP3 encoding cannot come back. The WAV is useful for editing compatibility, not quality recovery."}}, {"@type": "Question", "name": "Can I convert M4A or AAC?", "acceptedAnswer": {"@type": "Answer", "text": "If your browser can decode it (most can), yes \u2014 drop it in and choose an output format."}}, {"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. All decoding and encoding happens in your browser tab."}}]}</script></section>
+<div class="ad-slot" aria-label="Advertisement"></div>
+<div class="ad-slot" aria-label="Advertisement"></div>
+</div></main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Audio Format Converter \u2014 WaveCut Audio", "url": "https://huain12.github.io/mp3-tools/audio-format-converter/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert audio between MP3, WAV, OGG and WebM in your browser. Free, no upload, with clear notes on browser codec support and real-time OGG recording."}</script>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<script src="../assets/audio.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function status(msg,cls){var s=$('status');s.className='status show '+(cls||'');s.innerHTML=msg;}
+function wireDrop(input,drop,handler){
+  drop.addEventListener('click',function(){input.click();});
+  drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();}});
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){handler(e.dataTransfer.files);});
+  input.addEventListener('change',function(){handler(input.files);input.value='';});
+}
+function infoText(file,buf){return '<strong>'+file.name+'</strong> · '+WaveCut.fmtBytes(file.size)+' · '+WaveCut.fmtTime(buf.duration)+' · '+buf.numberOfChannels+' channel(s) · '+buf.sampleRate+' Hz';}
+async function doExport(buffer,name){
+  var fmt=$('fmt').value,kbps=parseInt($('kbps').value,10);
+  status('Encoding… large files can take a few seconds.');
+  await new Promise(function(r){setTimeout(r,30);});
+  var out=await WaveCut.exportBuffer(buffer,fmt,kbps);
+  WaveCut.download(out.blob,WaveCut.baseName(name)+'.'+out.ext);
+  status('✅ Done — <strong>'+WaveCut.fmtBytes(out.blob.size)+'</strong> downloaded. '+out.note,'ok');
+}
+
+var file=null,buffer=null;
+(function(){
+  var ogg=WaveCut.recorderMime('ogg'), webm=WaveCut.recorderMime('webm');
+  var opts=$('fmt').options;
+  if(!ogg)opts[2].disabled=true; if(!webm)opts[3].disabled=true;
+  $('supportInfo').textContent='Your browser: MP3 '+(WaveCut.lameAvailable()?'✓':'✗ (WAV fallback)')+' · WAV ✓ · OGG '+(ogg?'✓':'✗ not supported here')+' · WebM '+(webm?'✓':'✗ not supported here')+'. OGG/WebM record in real time.';
+})();
+wireDrop($('fileInput'),$('drop'),async function(files){
+  if(!files.length)return; file=files[0]; status('Decoding…');
+  try{ buffer=await WaveCut.decodeFile(file); $('fileInfo').innerHTML=infoText(file,buffer);
+    $('go').disabled=false; status('Loaded. Choose a target format.','ok');
+  }catch(e){status('❌ '+e.message,'err');}
+});
+$('go').addEventListener('click',async function(){
+  if(!buffer)return; var fmt=$('fmt').value; $('go').disabled=true;
+  try{
+    if(fmt==='mp3'||fmt==='wav'){ await doExport(buffer,file.name); }
+    else{
+      var mime=WaveCut.recorderMime(fmt);
+      if(!mime)throw new Error(fmt.toUpperCase()+' recording is not supported in this browser. Try Chrome/Edge, or choose MP3/WAV.');
+      status('Recording in real time ('+WaveCut.fmtTime(buffer.duration)+') — keep this tab open and do not mute…');
+      $('prog').style.display='block';
+      var blob=await WaveCut.recordBuffer(buffer,mime,function(p){$('prog').value=p;});
+      $('prog').style.display='none';
+      WaveCut.download(blob,WaveCut.baseName(file.name)+'.'+fmt);
+      status('✅ Done — <strong>'+WaveCut.fmtBytes(blob.size)+'</strong> '+fmt.toUpperCase()+' downloaded.','ok');
+    }
+  }catch(e){ $('prog').style.display='none'; status('❌ '+e.message,'err'); }
+  $('go').disabled=false;
+});
+</script><footer><div class="wrap"><div class="foot-grid">
+<div><a class="logo" href="../"><span class="logo-mark">🎵</span><span>WaveCut<small>Audio Tools</small></span></a>
+<p class="muted">Free MP3 and audio tools that run entirely in your browser. Your files are never uploaded.</p></div>
+<div><h4>Tools</h4><a href="../mp4-to-mp3-converter/">MP4 to MP3 Converter</a><a href="../mp3-cutter/">MP3 Cutter</a><a href="../audio-merger/">Audio Merger</a><a href="../audio-compressor/">Audio Compressor</a><a href="../audio-format-converter/">Audio Format Converter</a></div>
+<div><h4>More free tools</h4><a href="https://huain12.github.io/youtube-tools/" rel="noopener">YouTube Tools</a><a href="https://huain12.github.io/youtube-downloader-tools/" rel="noopener">YouTube Downloader Tools</a><a href="https://huain12.github.io/mp4-tools/" rel="noopener">MP4 Tools</a></div>
+<div><h4>Site</h4><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a></div>
+</div><div class="copy">© 2026 WaveCut Audio. Audio processing happens locally in your browser; only use files you have the right to convert or edit.</div></div></footer>
+<script src="../assets/app.js"></script><script src="../assets/ads.js"></script></body></html>
